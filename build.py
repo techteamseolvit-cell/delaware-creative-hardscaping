@@ -100,6 +100,8 @@ def short_lead(text, limit=200):
         if out and len(out) + 1 + len(x) > limit: break
         out = (out + " " + x).strip()
     return out
+PROJ4 = [("pool-dusk", "Pool and outdoor living space at dusk"), ("patio-wall-pillar", "Paver patio with retaining wall and lit pillar"),
+         ("kitchen-night", "Outdoor kitchen island lit at night"), ("patio-steps", "Paver patio with granite-faced steps")]
 def svc_href(slug): return f"service-{slug}.html"
 
 COUNTIES = [
@@ -343,11 +345,12 @@ def build_home():
 
 {process_block(proc, dark=True)}
 
-<section class="section"><div class="wrap">
-<div class="split"><div class="rv"><span class="eyebrow">See it in action</span><h2>Our work, <em>on video</em></h2><p class="lead" style="margin-top:20px">Take a look at recent patio, retaining wall, and fire feature projects completed for homeowners in our local community.</p>{btn("View the gallery", "gallery.html", "btn-dark")}</div>
-<div class="video rv d1"><video preload="none" playsinline poster="assets/img/video-poster.webp" aria-label="Delaware Creative Hardscaping project video"><source src="assets/video/our-work.mp4" type="video/mp4"></video>
-<button class="play" aria-label="Play video"><span>{ICON["play"]}</span></button></div></div>
-<div style="margin-top:56px">{mini_gallery()}</div></div></section>
+<section class="section proj"><div class="wrap">
+<div class="proj-head"><div class="rv"><span class="eyebrow">Our projects</span><h2>Recent work, <em>built to last</em></h2></div>
+<p class="lead rv d1">Recent patio, retaining wall, and fire feature projects completed for homeowners in our local community.</p></div>
+<div class="proj4 rv">{"".join(f'<a href="gallery.html"><picture><img src="assets/img/{n}-sm.webp" alt="{E(al)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, al in PROJ4)}</div>
+<div class="proj-btn rv">{btn("View more projects", "gallery.html", "btn-dark")}</div>
+</div></section>
 
 
 
