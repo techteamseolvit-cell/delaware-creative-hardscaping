@@ -386,7 +386,6 @@ def build_service(s):
 <section class="section alt"><div class="wrap">{head("The benefits", ben["h"], ben["intro"])}{bcards(ben["items"], img=cardimg, minw=ben["minw"])}{close}</div></section>
 {why_block(E(w["h"]), " ".join(w["intro"]), w["items"], WHY_IMG[slug])}
 {process_block(d["process"], gold=True)}
-{related(slug)}
 {cta_band()}'''
     page(svc_href(slug), "services", meta, body)
 
