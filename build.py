@@ -57,7 +57,7 @@ def pic(n, alt="", sizes="100vw", lazy=True, xl=False, cls=""):
 SERVICES = [
  ("hardscaping", "hardscaping", "Hardscaping", "Custom Stonework & Site Grading",
   "Every solid project starts with dirt work. We handle full site grading, clearing, and base compaction before setting a single stone.",
-  "patio-medallion", "patio-seatwall-deck", "patio-medallion", "Premier Hardscaper in New Castle County, DE"),
+  "patio-seatwall-deck", "patio-seatwall-deck", "patio-medallion", "Premier Hardscaper in New Castle County, DE"),
  ("driveways", "driveways", "Driveways", "Paver & Concrete Driveways",
   "Interlocking pavers or reinforced concrete give your driveway the strength to handle heavy trucks without sagging.",
   "driveway-estate", "walkway-wall", "driveway-estate", ""),
@@ -72,7 +72,7 @@ SERVICES = [
   "pool-yard", "pool-yard", "pool-day", ""),
  ("concrete", "concrete", "Concrete Services", "Pours, Footings & Stamped Concrete",
   "Structural footings, concrete aprons, and decorative stamped surfaces, poured with proper rebar and control joints.",
-  "patio-fresh", "patio-fresh", "patio-rear", ""),
+  "patio-medallion", "patio-fresh", "patio-rear", ""),
  ("outdoor-kitchens", "outdoor-kitchens", "Outdoor Kitchens", "Built-In Outdoor Kitchens",
   "Masonry islands with built-in grills, granite counters, small refrigerators, and dry storage, with utility lines planned from day one.",
   "kitchen-night", "kitchen-night", "gazebo-night", ""),
@@ -305,7 +305,7 @@ def build_home():
     cards = ""
     for i, s in enumerate(SERVICES):
         big = " big" if i < 2 else ""
-        cards += f'''<a class="svc{big}{rv(i % 3)}" href="{svc_href(s[0])}">{pic(s[5], s[3], "(min-width:900px) 40vw, 100vw")}<div class="svc-in"><h3>{E(s[3])}</h3><p>{E(s[4])}</p><span class="go">Learn more {ICON["arrow"]}</span></div></a>'''
+        cards += f'''<a class="svc{big}{rv(i % 3)}" href="{svc_href(s[0])}">{pic(s[5], s[3], "(min-width:900px) 40vw, 100vw", lazy=False).replace(" fetchpriority=\"high\"", " loading=\"eager\" decoding=\"async\"")}<div class="svc-in"><h3>{E(s[3])}</h3><p>{E(s[4])}</p><span class="go">Learn more {ICON["arrow"]}</span></div></a>'''
     base = [
      {"t": "25 Years of Local Trade Experience", "d": "Decades behind the shovel mean we know how deep to excavate, how to set slopes, and how different stone materials weather over time."},
      {"t": "Soil Knowledge", "d": "New Castle County clay demands deeper sub-base aggregate and geotextile stabilization fabric so gravel doesn't sink into underlying mud."},
