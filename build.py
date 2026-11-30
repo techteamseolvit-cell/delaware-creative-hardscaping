@@ -81,6 +81,18 @@ SERVICES = [
   "firepit-seatwall", "firepit-circle", "firepit-tall", ""),
 ]
 SV = {s[0]: s for s in SERVICES}
+SVC_IMG = {  # slug: (hero, foto de la sección, fondo de tarjeta)
+ "hardscaping": ("patio-seatwall-deck", "patio-medallion", "firepit-circle"),
+ "driveways": ("patio-medallion", "driveway-estate", "walkway-wall"),
+ "patios-walkways": ("patio-steps", "patio-wall-pillar", "patio-fresh"),
+ "retaining-walls": ("patio-wall-pillar-b", "walkway-wall", "patio-wall-pillar"),
+ "pool-decking": ("pool-yard", "pool-day", "pool-dusk"),
+ "concrete": ("patio-fresh", "patio-rear", "patio-medallion"),
+ "outdoor-kitchens": ("gazebo-night", "kitchen-night", "patio-seatwall-deck"),
+ "outdoor-firepits": ("firepit-circle", "firepit-tall", "firepit-seatwall"),
+}
+WHY_IMG = {"hardscaping": "pool-dusk", "driveways": "patio-wall-pillar", "patios-walkways": "pool-yard", "retaining-walls": "patio-seatwall-deck",
+           "pool-decking": "patio-seatwall-deck", "concrete": "firepit-seatwall", "outdoor-kitchens": "pool-dusk", "outdoor-firepits": "patio-steps"}
 def svc_href(slug): return f"service-{slug}.html"
 
 COUNTIES = [
@@ -133,9 +145,15 @@ def pairs(items, dark=False):
 def steps(items):
     return '<div class="steps">' + "".join(
         f'<div class="step{rv(min(i,3))}"><h3>{E(s["t"])}</h3><p>{E(s["d"])}</p></div>' for i, s in enumerate(items)) + "</div>"
-def bcards(items):
-    return '<div class="bgrid">' + "".join(
-        f'<div class="bcard{rv(min(i,3))}"><b>{E(b["t"])}</b>{"<p>" + E(b["d"]) + "</p>" if b["d"] else ""}</div>' for i, b in enumerate(items)) + "</div>"
+BC_SEQ = ["photo", "white", "dark", "white", "dark", "photo"]
+def bcards(items, img=None, minw=200):
+    out = []
+    for i, b in enumerate(items):
+        v = BC_SEQ[i % len(BC_SEQ)]
+        if v == "photo" and not img: v = "dark"
+        bg = f'<picture><img src="assets/img/{img}-sm.webp" alt="" loading="lazy" decoding="async"></picture>' if v == "photo" and img else ""
+        out.append(f'<div class="bcard v-{v}{rv(min(i,3))}">{bg}<b>{E(b["t"])}</b>{"<p>" + E(b["d"]) + "</p>" if b["d"] else ""}</div>')
+    return f'<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,{minw}px),1fr))">' + "".join(out) + "</div>"
 def photo(n, alt, cls="", cap="", sizes="(min-width:900px) 560px, 100vw"):
     return f'<figure class="photo {cls}{rv()}">{pic(n, alt, sizes)}{"<figcaption>" + E(cap) + "</figcaption>" if cap else ""}</figure>'
 
@@ -165,9 +183,9 @@ def mini_gallery(names=None):
         f'<a href="assets/img/{n}-lg.webp" data-cap="{E(cap.get(n, ""))}"><picture><img src="assets/img/{n}-{"lg" if i == 0 else "sm"}.webp" alt="{E(cap.get(n, ""))}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>'
         for i, n in enumerate(names)) + "</div>"
 
-def process_block(p, dark=False, eyebrow="How it works"):
+def process_block(p, dark=False, eyebrow="How it works", gold=False):
     intro = " ".join(p.get("intro", []))
-    return f'<section class="section{" dark" if dark else ""}"><div class="wrap">{head(eyebrow, E(p["h"]), intro)}{steps(p["steps"])}</div></section>'
+    return f'<section class="section{" dark" if dark else ""}{" gold" if gold else ""}"><div class="wrap">{head(eyebrow, E(p["h"]), intro)}{steps(p["steps"])}</div></section>'
 
 def form_box(title="Request a free estimate", sub="Tell us about your yard. We'll be in touch to schedule your on-site walkthrough."):
     opts = "".join(f"<option>{E(s[3] if False else s[2])}</option>" for s in SERVICES)
@@ -185,8 +203,16 @@ def form_box(title="Request a free estimate", sub="Tell us about your yard. We'l
 
 def cta_band(title="Ready to reimagine your <em>outdoor space</em>?", lead="Whether you're dreaming of a new patio or a full backyard transformation, one of our friendly experts will be in touch to kick off your project.", img="firepit-circle"):
     return f'''<section class="cta" id="estimate"><picture><img src="assets/img/{img}-lg.webp" alt="" loading="lazy" decoding="async"></picture>
-<div class="wrap cta-in"><div class="rv"><span class="eyebrow">Let's Get Started</span><h2>{title}</h2><p class="lead">{E(lead)}</p>
-<span class="fin">{ICON["tag"]} We now offer financing</span></div>{form_box()}</div></section>'''
+<div class="wrap cta-c"><span class="eyebrow">Let's Get Started</span><h2 class="rv">{title}</h2><p class="lead rv d1">{E(lead)}</p>
+<div class="btns rv d2">{btn("Request a Free Estimate", "contact.html")}<a class="btn btn-ghost" href="{PHONE_HREF}">{ICON["phone"]}Call {PHONE}</a></div>
+<span class="fin rv d2">{ICON["tag"]} We now offer financing</span></div></section>'''
+
+CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+def why_block(title, intro, items, img, eyebrow="Why choose us"):
+    cards = "".join(f'<div class="wcard{rv(min(i,3))}"><span class="wi">{CHECK}</span><h3>{E(p["t"])}</h3><p>{E(p["d"])}</p></div>' for i, p in enumerate(items))
+    return (f'<section class="why"><picture><img src="assets/img/{img}-lg.webp" alt="" loading="lazy" decoding="async"></picture>'
+            f'<div class="wrap why-in"><div class="why-head rv"><span class="eyebrow">{E(eyebrow)}</span><h2>{title}</h2>{"<p class=lead>" + E(intro) + "</p>" if intro else ""}</div>'
+            f'<div class="wgrid">{cards}</div></div></section>')
 
 def related(exclude=None):
     chips = "".join(f'<a class="chip" href="{svc_href(s[0])}">{E(s[2])}</a>' for s in SERVICES if s[0] != exclude)
@@ -208,7 +234,7 @@ def footer_html():
     sv = "".join(f'<li><a href="{svc_href(s[0])}">{E(s[2])}</a></li>' for s in SERVICES)
     ar = "".join(f'<li><a href="{county_href(c[0])}">{E(c[1])}</a></li>' for c in COUNTIES)
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
-    return f'''<footer class="ftr"><div class="wrap"><div class="ftr-grid">
+    return f'''<footer class="ftr"><picture class="ftr-bg"><img src="assets/img/pool-dusk-lg.webp" alt="" loading="lazy" decoding="async"></picture><div class="wrap"><div class="ftr-grid">
 <div><img src="assets/img/logo.png" alt="Delaware Creative Hardscaping" width="161" height="55"><p>Premier hardscaping in Newark, Delaware. Patios, walkways, retaining walls, driveways, outdoor kitchens and fire features built to last.</p>
 <p style="margin-top:16px"><a href="{PHONE_HREF}" style="color:#ffffff;font-weight:700">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{ADDR1}, {ADDR2}</p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
@@ -289,8 +315,7 @@ def build_home():
 <section class="section alt"><div class="wrap">{head("What we build", "Every yard is different. <em>The standard isn't.</em>", "Transforming an awkward slope or muddy patch of grass into usable outdoor space starts with a clear plan.")}
 <div class="svc-grid">{cards}</div></div></section>
 
-<section class="section dark"><div class="wrap">{head("Why base prep is everything", "Attractive stone hides poor work for about six months. <em>Winter doesn't.</em>", "Once winter hits, bad base work reveals itself through sunken pavers, leaning wall blocks, and trapped puddles. Here is how we build things differently:")}
-{pairs(base)}</div></section>
+{why_block("Attractive stone hides poor work for about six months. <em>Winter doesn't.</em>", "Once winter hits, bad base work reveals itself through sunken pavers, leaning wall blocks, and trapped puddles. Here is how we build things differently:", base, "patio-seatwall-deck", "Why base prep is everything")}
 
 <section class="section"><div class="wrap split flip">
 {photo("patio-fresh", "Freshly built paver patio with a curved edge behind a Delaware home", "wide", "Excavated, compacted, laid and swept")}
@@ -342,7 +367,7 @@ def build_services():
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">What we build</span><h2>Built to handle Mid-Atlantic <em>winters and summers</em></h2></div>
 <div class="prose{rv(1)}"><p>A good patio or stone wall shouldn't look worn out after three seasons. Around here, freeze-thaw cycles in January will quickly expose cheap prep work. Water gets trapped under pavers, freezes, expands, and by spring, your walkway is uneven and tripping your guests.</p><p>We build everything from the ground up with that local weather in mind. That means excavating deep enough to remove soft topsoil, laying compacted aggregate bases that let water drain away, and using stone rated for freeze resistance. Whether you want a simple spot for a fire pit or a multi-level outdoor kitchen, we focus on the foundation first so the finished work stays level for decades.</p></div></div></section>
 <section class="section alt"><div class="wrap">{rows}</div></section>
-<section class="section dark"><div class="wrap">{head("Why Delaware homeowners call us back", "Skill matters in stonework. <em>So does showing up.</em>", "Over the past 25 years, we've earned a reputation for straight talk and solid craftsmanship across the state.")}{pairs(why)}</div></section>
+{why_block("Skill matters in stonework. <em>So does showing up.</em>", "Over the past 25 years, we've earned a reputation for straight talk and solid craftsmanship across the state.", why, "pool-dusk", "Why Delaware homeowners call us back")}
 {process_block(proc)}
 <section class="section alt"><div class="wrap">{head("A few recent projects", "Patios, driveways, retaining walls and <em>outdoor cooking spaces</em>", "Recent builds for homeowners throughout Delaware.")}{mini_gallery()}</div></section>
 {cta_band()}'''
@@ -350,42 +375,34 @@ def build_services():
 
 # =====================================================================  SERVICE DETAIL
 def build_service(s):
-    slug, key, nav, ctitle, cdesc, cimg, himg, simg, _ = s
+    slug, key, nav, ctitle = s[0], s[1], s[2], s[3]
+    himg, simg, cardimg = SVC_IMG[slug]
     d = C["services"][key]
     meta = {"hardscaping": "services_hardscaping-newark-de_", "driveways": "services_driveway-installation-newark-de_", "patios-walkways": "services_patio-and-walkway-installation-newark-de_",
             "retaining-walls": "services_retaining-wall-installation-newark-de_", "pool-decking": "services_pool-decking-newark-de_", "concrete": "services_concrete-services-newark-de_",
             "outdoor-kitchens": "services_outdoor-kitchen-builder-newark-de_", "outdoor-firepits": "services_outdoor-firepit-installation-newark-de_"}[key]
-    sec = ""
+    # --- normalizar a la misma estructura para las 8 páginas ---
     if key == "hardscaping":
         secs = d["sections"]
-        first, rest = secs[0], secs[1:]
-        sec = f'''<section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">The basics</span><h2>{E(first["h"])}</h2><p style="margin-top:20px">{E(first["p"])}</p></div>{photo(simg, ctitle, "wide")}</div></section>
-<section class="section alt"><div class="wrap">{head("What we build", "Hardscaping built for <em>real foot traffic</em>")}
-<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">{"".join(f'<div class="bcard{rv(i % 3 + 1)}"><b>{E(x["h"])}</b><p>{E(x["p"])}</p></div>' for i, x in enumerate(rest[:-1]))}</div></div></section>
-<section class="section"><div class="wrap split flip">{photo("patio-seatwall-deck", "Patio, fire pit and seating wall", "wide")}<div class="prose{rv()}"><span class="eyebrow">Return on your yard</span><h2>{E(rest[-1]["h"])}</h2><p style="margin-top:20px">{E(rest[-1]["p"])}</p>{btn("Request a Free Estimate", "contact.html")}</div></div></section>'''
+        main_h, main_p, bul = secs[0]["h"], [secs[0]["p"]], []
+        ben = {"h": "Hardscaping built for <em>real foot traffic</em>", "intro": "", "close": "", "minw": 300,
+               "items": [{"t": x["h"], "d": x["p"]} for x in secs[1:]]}
+        ben["raw_h"] = False
     else:
-        m = d["main"]
-        bul = ticks(m["bul"], two=len(m["bul"]) > 3) if m["bul"] else ""
-        mp = m["p"]
-        lead_p = [p for p in mp if not p.endswith(":")]; tail = [p for p in mp if p.endswith(":")]
-        extra = ""
-        if d["main"].get("bul") and mp and mp[-1].endswith(":"):
-            lead_p = mp[:-1]; extra = f'<p style="margin-top:22px;font-weight:700;color:var(--txt)">{E(mp[-1])}</p>'
-        sec = f'''<section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(nav)}</span><h2>{E(m["h"])}</h2><div style="margin-top:20px">{paras(lead_p)}</div>{extra}{bul}</div>{photo(simg, ctitle, "wide")}</div></section>'''
-        b = d.get("benefits")
-        if b:
-            sec += f'''<section class="section alt"><div class="wrap">{head("The benefits", E(b["h"]), " ".join(b["intro"]))}{bcards(b["items"])}<p class="lead rv" style="margin-top:36px">{E(b["close"])}</p></div></section>'''
-    w = d["why"]
-    wintro = " ".join(w["intro"])
-    g = d.get("gallery")
-    tail = ""
-    if g:
-        tail = f'<section class="section"><div class="wrap">{head("Our work", E(g["h"]), g["p"])}{mini_gallery()}<div style="margin-top:36px">{btn("View the full gallery", "gallery.html", "btn-dark")}</div></div></section>'
+        m = d["main"]; main_h, bul = m["h"], m["bul"]
+        mp = m["p"]; main_p = [p for p in mp if not p.endswith(":")]
+        if bul and mp and mp[-1].endswith(":"): bul_lead = mp[-1]
+        b = d["benefits"]
+        ben = {"h": E(b["h"]), "intro": " ".join(b["intro"]), "close": b["close"], "items": b["items"], "minw": 200, "raw_h": True}
+    lead_in = f'<p style="margin-top:22px;font-weight:700;color:var(--txt)">{E(mp[-1])}</p>' if key != "hardscaping" and bul and mp[-1].endswith(":") else ""
+    w = d["why"]; g = d.get("gallery") or {"h": "Our work", "p": "Recent builds for homeowners across Delaware."}
+    close = f'<p class="lead rv" style="margin-top:36px">{E(ben["close"])}</p>' if ben["close"] else ""
     body = f'''{phero(E(d["h1"]), d["intro"], himg, [("Home", "index.html"), ("Services", "services.html"), (nav, "")], alt=ctitle)}
-{sec}
-<section class="section dark"><div class="wrap">{head("Why choose us", E(w["h"]), wintro)}{pairs(w["items"])}</div></section>
-{process_block(d["process"])}
-{tail}
+<section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(nav)}</span><h2>{E(main_h)}</h2><div style="margin-top:20px">{paras(main_p)}</div>{lead_in}{ticks(bul, two=len(bul) > 3) if bul else ""}</div>{photo(simg, ctitle, "wide")}</div></section>
+<section class="section alt"><div class="wrap">{head("The benefits", ben["h"], ben["intro"])}{bcards(ben["items"], img=cardimg, minw=ben["minw"])}{close}</div></section>
+{why_block(E(w["h"]), " ".join(w["intro"]), w["items"], WHY_IMG[slug])}
+{process_block(d["process"], gold=True)}
+<section class="section"><div class="wrap">{head("Our work", E(g["h"]), g["p"])}{mini_gallery()}<div style="margin-top:36px">{btn("View the full gallery", "gallery.html", "btn-dark")}</div></div></section>
 {related(slug)}
 {cta_band()}'''
     page(svc_href(slug), "services", meta, body)
@@ -408,7 +425,7 @@ def build_county(c):
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(tag)}</span><h2>{E(d["about"]["h"])}</h2><div style="margin-top:20px">{paras(d["about"]["p"])}</div>
 <p style="margin:26px 0 12px;font-weight:700">Communities we serve</p><div class="chips">{chips}</div></div>{photo(img, name + " hardscape project", "", "Recent build · " + name)}</div></section>
 <section class="section alt"><div class="wrap">{head("What we offer", E(d["services"]["h"]), d["services"]["intro"])}<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{cards}</div></div></section>
-<section class="section dark"><div class="wrap">{head("Why choose us", E(w["h"]), " ".join(w["intro"]) + (" " + w["tag"] if w.get("tag") else ""))}{pairs(w["items"])}</div></section>
+{why_block(E(w["h"]), " ".join(w["intro"]) + (" " + w["tag"] if w.get("tag") else ""), w["items"], "patio-wall-pillar" if key != "new-castle" else "pool-dusk")}
 {process_block(d["process"])}
 <section class="section"><div class="wrap">{head("Our work", "A few recent <em>projects</em>")}{mini_gallery()}</div></section>
 {cta_band()}'''
@@ -443,7 +460,7 @@ def build_about():
 <section class="section"><div class="wrap split flip">{photo("firepit-seatwall", "Stone fire pit with seating wall", "wide", "Built to last")}<div class="prose{rv()}"><span class="eyebrow">How we work and where we're headed</span><h2>Tough, great-looking hardscapes that <em>stand up to real life</em></h2>
 <p style="margin-top:22px">Our mission is simple: build tough, great-looking hardscapes that stand up to real life, and treat homeowners fairly from start to finish. We show up on time, stick to proven site prep methods, and never skip the un-glamorous base work underneath the stone that keeps your patio from settling.</p>
 <p>We plan to stay at the top of our trade across Delaware by holding fast to those principles, adopting better base prep methods while maintaining our focus on honest communication, fair dealing, and job sites left cleaner than we found them.</p></div></div></section>
-{process_block(proc, dark=True)}
+{process_block(proc, gold=True)}
 <section class="section" id="areas"><div class="wrap">{head("Service areas", "Over 25 years of field experience, <em>across all three counties</em>", "We bring our excavation equipment, masonry tools, and hardscaping team straight to your site, whether you live in a historic neighborhood, a suburban subdivision, or near the southern beaches.")}<div class="counties">{cs}</div></div></section>
 <section class="section dark"><div class="wrap">{head("Recent projects", "A few photos from <em>recent builds</em> around the state")}{mini_gallery()}</div></section>
 {reviews_block()}{cta_band()}'''
