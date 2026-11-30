@@ -406,3 +406,19 @@ a.cline:hover{border-color:var(--ember);transform:translateY(-2px)}
 .ti-sum .gword{font-size:2.4rem}
 .ti-prev{left:-18px}.ti-next{right:-18px}
 @media(max-width:900px){.ti-prev{left:-6px}.ti-next{right:-6px}}
+
+/* v3: CTA dorado de marca, footer negro, capas más oscuras en tarjetas con foto */
+.cband{background:var(--ember);border-top:0;color:var(--ink)}
+.cband .eyebrow,.cband h2 em{color:var(--ink)}
+.cband h2 em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.cband p{color:#2d2300}
+.cband .btn-primary{background:var(--ink);color:#fff}
+.cband .btn-primary:hover{background:#262626}
+.cband .btn-line{border-color:var(--ink);color:var(--ink)}
+.cband .btn-line:hover{background:var(--ink);color:#fff}
+.cband .fin{color:var(--ink);border-color:var(--ink)}
+.ftr::before{background:linear-gradient(180deg,rgba(19,19,19,.93) 0,rgba(19,19,19,.88) 100%)}
+.bcard.v-photo::before{background:linear-gradient(180deg,rgba(19,19,19,.5) 0,rgba(19,19,19,.94) 80%)}
+.why::before{background:linear-gradient(100deg,rgba(19,19,19,.96) 0,rgba(19,19,19,.9) 50%,rgba(19,19,19,.8) 100%)}
+.wcard{background:rgba(19,19,19,.72)}
+.phero .wrap>.lead{max-width:640px}

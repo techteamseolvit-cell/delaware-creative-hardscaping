@@ -3,7 +3,7 @@
 Uso:  python3 build.py
 Todo el texto proviene de https://delawarecreativehardscaping.com (ver CONTENT-SOURCE.md).
 Contenido de servicios/condados: content.json (extraído con tools/parse_content.py)."""
-import html, json, pathlib
+import html, json, pathlib, re
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).parent
@@ -94,6 +94,12 @@ SVC_IMG = {  # slug: (hero, foto de la sección, fondo de tarjeta)
 WHY_IMG = {"hardscaping": "pool-dusk", "driveways": "patio-wall-pillar", "patios-walkways": "pool-yard", "retaining-walls": "patio-seatwall-deck",
            "pool-decking": "patio-seatwall-deck", "concrete": "firepit-seatwall", "outdoor-kitchens": "pool-dusk", "outdoor-firepits": "patio-steps"}
 HERO_SLIDES = ["pool-dusk", "patio-steps", "kitchen-night", "pool-yard", "firepit-circle"]
+def short_lead(text, limit=200):
+    sents = re.split(r'(?<=[.!?])\s+', text.strip()); out = ""
+    for x in sents:
+        if out and len(out) + 1 + len(x) > limit: break
+        out = (out + " " + x).strip()
+    return out
 def svc_href(slug): return f"service-{slug}.html"
 
 COUNTIES = [
@@ -375,12 +381,11 @@ def build_service(s):
     lead_in = f'<p style="margin-top:22px;font-weight:700;color:var(--txt)">{E(mp[-1])}</p>' if key != "hardscaping" and bul and mp[-1].endswith(":") else ""
     w = d["why"]; g = d.get("gallery") or {"h": "Our work", "p": "Recent builds for homeowners across Delaware."}
     close = f'<p class="lead rv" style="margin-top:36px">{E(ben["close"])}</p>' if ben["close"] else ""
-    body = f'''{phero(E(d["h1"]), d["intro"], himg, [("Home", "index.html"), ("Services", ""), (nav, "")], alt=ctitle)}
+    body = f'''{phero(E(d["h1"]), short_lead(d["intro"]), himg, [("Home", "index.html"), ("Services", ""), (nav, "")], alt=ctitle)}
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(nav)}</span><h2>{E(main_h)}</h2><div style="margin-top:20px">{paras(main_p)}</div>{lead_in}{ticks(bul, two=len(bul) > 3) if bul else ""}</div>{photo(simg, ctitle, "wide")}</div></section>
 <section class="section alt"><div class="wrap">{head("The benefits", ben["h"], ben["intro"])}{bcards(ben["items"], img=cardimg, minw=ben["minw"])}{close}</div></section>
 {why_block(E(w["h"]), " ".join(w["intro"]), w["items"], WHY_IMG[slug])}
 {process_block(d["process"], gold=True)}
-<section class="section"><div class="wrap">{head("Our work", E(g["h"]), g["p"])}{mini_gallery()}<div style="margin-top:36px">{btn("View the full gallery", "gallery.html", "btn-dark")}</div></div></section>
 {related(slug)}
 {cta_band()}'''
     page(svc_href(slug), "services", meta, body)
@@ -399,7 +404,7 @@ def build_county(c):
     cards = "".join(f'<a class="bcard{rv(i % 3 + 1)}" href="{link_for(x["t"])}" style="text-decoration:none;display:block;transition:border-color .25s,transform .25s"><b>{E(x["t"])}</b><p>{E(x["d"])}</p><span class="go" style="color:var(--ember-ink);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:14px">Learn more →</span></a>' for i, x in enumerate(d["services"]["items"]))
     chips = "".join(f'<span class="chip" style="pointer-events:none">{E(t)}</span>' for t in towns)
     w = d["why"]
-    body = f'''{phero(E(d["h1"]), d["intro"], img, [("Home", "index.html"), ("About Us", "about.html#areas"), (name, "")], alt=name)}
+    body = f'''{phero(E(d["h1"]), short_lead(d["intro"]), img, [("Home", "index.html"), ("About Us", "about.html#areas"), (name, "")], alt=name)}
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(tag)}</span><h2>{E(d["about"]["h"])}</h2><div style="margin-top:20px">{paras(d["about"]["p"])}</div>
 <p style="margin:26px 0 12px;font-weight:700">Communities we serve</p><div class="chips">{chips}</div></div>{photo(img, name + " hardscape project", "", "Recent build · " + name)}</div></section>
 <section class="section alt"><div class="wrap">{head("What we offer", E(d["services"]["h"]), d["services"]["intro"])}<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{cards}</div></div></section>
