@@ -158,23 +158,35 @@ def bcards(items, img=None, minw=200):
 def photo(n, alt, cls="", cap="", sizes="(min-width:900px) 560px, 100vw"):
     return f'<figure class="photo {cls}{rv()}">{pic(n, alt, sizes)}{"<figcaption>" + E(cap) + "</figcaption>" if cap else ""}</figure>'
 
+G_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+G_WORD = '<span class="gword" aria-label="Google"><i style="color:#4285F4">G</i><i style="color:#EA4335">o</i><i style="color:#FBBC05">o</i><i style="color:#4285F4">g</i><i style="color:#34A853">l</i><i style="color:#EA4335">e</i></span>'
+VERIFIED = '<svg class="ti-ver" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#2F7FE8"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+STAR_P = '<path d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.2l1.5-7L2 9.4l7-.8z"/>'
+AV = ["#1E9E9E", "#7B3FC4", "#D9534F", "#3D6FD8", "#E08A00", "#2E8B57", "#8E5B3A", "#C2417C", "#4B5E9A", "#5F8F2E"]
+
+def ago(ts):
+    import time
+    d = (time.time() - ts) / 86400
+    if d >= 365: return "1 year ago" if d < 730 else f"{int(d // 365)} years ago"
+    if d >= 60: return f"{int(d // 30)} months ago"
+    if d >= 30: return "1 month ago"
+    return f"{max(1, int(d // 7))} weeks ago"
+
 def reviews_block(dark=False, n_grid=3):
-    R = {r["name"]: r["text"] for r in C["reviews"]}
-    def cut(t, k):
-        if len(t) <= k: return t
-        return t[:k].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-    feat = "Jason Holland"
-    grid = ["Luis Ruiz", "Veronica Harrigan", "Da Bigguy"][:n_grid]
-    g = "".join(
-        f'<figure class="rev{rv(i+1)}">{STARS}<p>“{E(cut(R[n].replace("🤝", "").replace("  ", " ").strip(), 330))}”</p><cite>{E(n)}<span>· Google review</span></cite></figure>'
-        for i, n in enumerate(grid))
-    return f'''<section class="section{' dark' if dark else ''}" id="reviews"><div class="wrap">
-  <div class="rev-top"><div class="head{rv()}" style="margin:0"><span class="eyebrow">From Your Neighbors</span><h2>Real feedback from <em>real homeowners</em></h2></div>
-  <div class="gbadge{rv(1)}">{STARS}<div><strong>Excellent</strong><small>Based on 114 reviews · Posted on Google</small></div></div></div>
-  <figure class="rev-feature{rv()}"><div class="q" aria-hidden="true">“</div><div><blockquote>{E(R[feat].replace("100 stars.", "100 stars."))}</blockquote>
-  <cite>{STARS}<span><b>{E(feat)}</b> · Google review</span></cite></div></figure>
-  <div class="rev-grid">{g}</div>
-  <p style="margin-top:28px;font-size:.92rem" class="rv"><a href="gallery.html" style="font-weight:700">See the finished work →</a></p>
+    """Réplica visual del widget de Trustindex (Google) que usará el cliente: en Elementor se sustituye por el plugin."""
+    cards = ""
+    for i, r in enumerate(C["reviews"]):
+        txt = r["text"].replace("🤝", "").replace("  ", " ").strip()
+        stars = "".join(f'<svg viewBox="0 0 24 24" class="{"on" if k < r["stars"] else "off"}">{STAR_P}</svg>' for k in range(5))
+        cards += (f'<article class="ti-card"><div class="ti-hd"><span class="ti-av" style="background:{AV[i % len(AV)]}">{E(r["name"][0])}</span>'
+                  f'<div class="ti-who"><b>{E(r["name"])}</b><small>{ago(r["time"])}</small></div><span class="ti-g">{G_ICON}</span></div>'
+                  f'<div class="ti-stars" role="img" aria-label="{r["stars"]} out of 5">{stars}{VERIFIED}</div>'
+                  f'<p class="ti-txt">{E(txt)}</p><button class="ti-more" type="button">Read more</button></article>')
+    big = "".join(f'<svg viewBox="0 0 24 24">{STAR_P}</svg>' for _ in range(5))
+    return f'''<section class="section" id="reviews"><div class="wrap">
+  <div class="head center{rv()}"><span class="eyebrow">Testimonials</span><h2>What our clients <em>have to say</em></h2><p class="lead">Read real feedback from property owners who trusted us to build their patios, driveways, and stone walls.</p></div>
+  <div class="tiw{rv(1)}"><div class="ti-sum"><b>EXCELLENT</b><div class="ti-big">{big}</div><span>Based on <strong>114 reviews</strong></span>{G_WORD}</div>
+  <div class="ti-slider"><button class="ti-prev" type="button" aria-label="Previous review">‹</button><div class="ti-track">{cards}</div><button class="ti-next" type="button" aria-label="Next review">›</button></div></div>
 </div></section>'''
 
 def mini_gallery(names=None):

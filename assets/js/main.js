@@ -86,6 +86,20 @@
     });
   }
 
+  // reseñas (réplica del widget): flechas y "Read more"
+  $$('.ti-slider').forEach(function (w) {
+    var t = $('.ti-track', w);
+    var step = function () { var c = $('.ti-card', t); return c ? c.offsetWidth + 16 : 300; };
+    $('.ti-prev', w).onclick = function () { t.scrollBy({ left: -step(), behavior: 'smooth' }); };
+    $('.ti-next', w).onclick = function () { t.scrollBy({ left: step(), behavior: 'smooth' }); };
+    $$('.ti-more', w).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = b.parentNode.classList.toggle('open');
+        b.textContent = o ? 'Read less' : 'Read more';
+      });
+    });
+  });
+
   // forms (demo: opens the mail app; connect to Formspree / Netlify Forms in production)
   $$('form[data-mail]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
