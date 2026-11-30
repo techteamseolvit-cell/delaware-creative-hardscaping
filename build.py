@@ -201,7 +201,6 @@ def nav_html(cur):
     return f'''<nav class="nav" id="nav" aria-label="Main"><ul>
 <li>{a("index.html", "Home", "home")}</li>
 <li class="has-sub">{a("services.html", "Services", "services")}<ul class="sub">{sv}</ul></li>
-<li class="has-sub">{a("service-areas.html", "Service Areas", "areas")}<ul class="sub">{ar}</ul></li>
 <li>{a("about.html", "About Us", "about")}</li><li>{a("gallery.html", "Gallery", "gallery")}</li><li>{a("contact.html", "Contact Us", "contact")}</li></ul>
 <a class="phone" href="{PHONE_HREF}">{ICON["phone"]}{PHONE}</a><a class="btn btn-primary" href="contact.html">Free Estimate</a></nav>'''
 
@@ -213,7 +212,7 @@ def footer_html():
 <div><img src="assets/img/logo.png" alt="Delaware Creative Hardscaping" width="161" height="55"><p>Premier hardscaping in Newark, Delaware. Patios, walkways, retaining walls, driveways, outdoor kitchens and fire features built to last.</p>
 <p style="margin-top:16px"><a href="{PHONE_HREF}" style="color:#ffffff;font-weight:700">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{ADDR1}, {ADDR2}</p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
-<div><h4>Service Areas</h4><ul>{ar}</ul><h4 style="margin-top:28px">Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
 <div><h4>Follow</h4><ul>{soc}</ul></div></div>
 <div class="ftr-bot"><span>© 2025 Delaware Creative Hardscaping. All rights reserved.</span><span>Newark, Delaware</span></div></div></footer>'''
 
@@ -308,8 +307,7 @@ def build_home():
 <button class="play" aria-label="Play video"><span>{ICON["play"]}</span></button></div></div>
 <div style="margin-top:56px">{mini_gallery()}</div></div></section>
 
-<section class="section dark"><div class="wrap">{head("Where you'll see our trucks", "Delaware Creative Hardscaping builds <em>across the state</em>", "Masonry features and outdoor living spaces for homes and businesses throughout Delaware.")}
-<div class="counties">{counties}</div></div></section>
+
 
 {reviews_block()}
 {cta_band()}'''
@@ -346,8 +344,8 @@ def build_services():
 <section class="section alt"><div class="wrap">{rows}</div></section>
 <section class="section dark"><div class="wrap">{head("Why Delaware homeowners call us back", "Skill matters in stonework. <em>So does showing up.</em>", "Over the past 25 years, we've earned a reputation for straight talk and solid craftsmanship across the state.")}{pairs(why)}</div></section>
 {process_block(proc)}
-<section class="section dark"><div class="wrap">{head("A few recent projects", "Patios, driveways, retaining walls and <em>outdoor cooking spaces</em>", "Recent builds for homeowners throughout Delaware.")}{mini_gallery()}</div></section>
-{reviews_block()}{cta_band()}'''
+<section class="section alt"><div class="wrap">{head("A few recent projects", "Patios, driveways, retaining walls and <em>outdoor cooking spaces</em>", "Recent builds for homeowners throughout Delaware.")}{mini_gallery()}</div></section>
+{cta_band()}'''
     page("services.html", "services", "services_", body)
 
 # =====================================================================  SERVICE DETAIL
@@ -389,7 +387,6 @@ def build_service(s):
 {process_block(d["process"])}
 {tail}
 {related(slug)}
-{reviews_block(dark=True)}
 {cta_band()}'''
     page(svc_href(slug), "services", meta, body)
 
@@ -407,34 +404,15 @@ def build_county(c):
     cards = "".join(f'<a class="bcard{rv(i % 3 + 1)}" href="{link_for(x["t"])}" style="text-decoration:none;display:block;transition:border-color .25s,transform .25s"><b>{E(x["t"])}</b><p>{E(x["d"])}</p><span class="go" style="color:var(--ember-ink);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:14px">Learn more →</span></a>' for i, x in enumerate(d["services"]["items"]))
     chips = "".join(f'<span class="chip" style="pointer-events:none">{E(t)}</span>' for t in towns)
     w = d["why"]
-    body = f'''{phero(E(d["h1"]), d["intro"], img, [("Home", "index.html"), ("Service Areas", "service-areas.html"), (name, "")], alt=name)}
+    body = f'''{phero(E(d["h1"]), d["intro"], img, [("Home", "index.html"), ("About Us", "about.html#areas"), (name, "")], alt=name)}
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(tag)}</span><h2>{E(d["about"]["h"])}</h2><div style="margin-top:20px">{paras(d["about"]["p"])}</div>
 <p style="margin:26px 0 12px;font-weight:700">Communities we serve</p><div class="chips">{chips}</div></div>{photo(img, name + " hardscape project", "", "Recent build · " + name)}</div></section>
 <section class="section alt"><div class="wrap">{head("What we offer", E(d["services"]["h"]), d["services"]["intro"])}<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{cards}</div></div></section>
 <section class="section dark"><div class="wrap">{head("Why choose us", E(w["h"]), " ".join(w["intro"]) + (" " + w["tag"] if w.get("tag") else ""))}{pairs(w["items"])}</div></section>
 {process_block(d["process"])}
 <section class="section"><div class="wrap">{head("Our work", "A few recent <em>projects</em>")}{mini_gallery()}</div></section>
-{reviews_block(dark=True)}{cta_band()}'''
+{cta_band()}'''
     page(county_href(key), "areas", meta, body)
-
-# =====================================================================  AREAS
-def build_areas():
-    soil = {
-     "new-castle": ("Up North: Clay Soils and Steeper Slopes", "We handle plenty of work in Wilmington, Newark, Middletown, Hockessin, Pike Creek, and Bear. Properties up north often feature rolling hills, hard clay subsoils, and heavy seasonal water runoff. That means our jobs in New Castle County focus on structural retaining walls, soil stabilization, and multi-tier patios."),
-     "kent": ("Central Delaware: Flat Ground and Drainage Fixes", "Working around Dover, Smyrna, Milford, Harrington, and Camden means dealing with flat terrain. Flat ground sounds easy to build on, but water has nowhere to go during heavy summer storms. We construct permeable paver systems, lay underground French drain lines, and pitch patios correctly so water moves away from your home foundation."),
-     "sussex": ("Near the Coast: Sand, Salt, and High Water Tables", "Our coastal crews serve Sussex County, including Rehoboth Beach, Lewes, Bethany Beach, Millsboro, Ocean View, and Seaford. We place geotextile fabric beneath our base stone to keep gravel from sinking into the native sand over time. For vacation rental homes and waterfront properties, we build low-maintenance pool decks and patios that resist salt air and constant foot traffic.")}
-    cs = "".join(f'''<a class="county{rv(i+1)}" href="{county_href(c[0])}"><small>{c[2]}</small><h3>{E(soil[c[0]][0])}</h3><p>{E(soil[c[0]][1])}</p><span class="go">{E(c[1])} {ICON["arrow"]}</span></a>''' for i, c in enumerate(COUNTIES))
-    how = [
-     {"t": "25 Years of Jobsite Experience", "d": "We have spent two and a half decades digging, laying base rock, and cutting stone. We know how deep to dig and what mix of aggregate holds tight under heavy loads."},
-     {"t": "Durable Stone and Hardware", "d": "We use high-density concrete pavers, structural wall blocks, and natural stone from trusted suppliers. We skip cheap materials that chip, fade, or absorb ground water."},
-     {"t": "Clear Communication", "d": "You get a detailed project breakdown before we start. If rain pushes a start date back by two days, we pick up the phone and let you know. No ghosting and no mystery add-on costs."},
-     {"t": "Clean and Safe Workspaces", "d": "Hardscape construction is dusty, noisy work, but we do not leave a mess behind. We keep tools contained, secure slopes, and leave your driveway clean at the end of every workday."}]
-    body = f'''{phero("Our service areas in <em>Delaware</em>", "If you need a new paver patio, a retaining wall to hold back an eroding slope, or a stone fire pit, Delaware Creative Hardscaping is here to build it. We have spent 25 years working across the state, learning what happens when frost hits northern clay or when coastal downpours hit flat yards down south.", "patio-seatwall-deck", [("Home", "index.html"), ("Service Areas", "")])}
-<section class="section dark"><div class="wrap">{head("Matching stone and prep to local ground conditions", "Delaware ground changes fast <em>from county to county</em>", "You will find dense, water-heavy clay in the northern hills, while the southern beaches rest on loose, shifting sand. We adjust our dig depths, base gravel blends, and drainage designs based on the specific dirt underneath your yard.")}<div class="counties">{cs}</div></div></section>
-<section class="section"><div class="wrap">{head("How we handle every job", "Practical design, hard labor, and an understanding of <em>regional dirt</em>")}{pairs(how)}</div></section>
-<section class="section alt"><div class="wrap">{head("A few recent projects", "From steep slope retaining walls to <em>poolside paver decks</em>", "Take a look at recent work completed by our crew; these photos show our craftsmanship and layout styles across the state.")}{mini_gallery()}</div></section>
-{reviews_block()}{cta_band()}'''
-    page("service-areas.html", "areas", "service-areas_", body)
 
 # =====================================================================  ABOUT
 def build_about():
@@ -466,7 +444,7 @@ def build_about():
 <p style="margin-top:22px">Our mission is simple: build tough, great-looking hardscapes that stand up to real life, and treat homeowners fairly from start to finish. We show up on time, stick to proven site prep methods, and never skip the un-glamorous base work underneath the stone that keeps your patio from settling.</p>
 <p>We plan to stay at the top of our trade across Delaware by holding fast to those principles, adopting better base prep methods while maintaining our focus on honest communication, fair dealing, and job sites left cleaner than we found them.</p></div></div></section>
 {process_block(proc, dark=True)}
-<section class="section"><div class="wrap">{head("Where you'll see our trucks", "Over 25 years of field experience, <em>across all three counties</em>", "We bring our excavation equipment, masonry tools, and hardscaping team straight to your site, whether you live in a historic neighborhood, a suburban subdivision, or near the southern beaches.")}<div class="counties">{cs}</div></div></section>
+<section class="section" id="areas"><div class="wrap">{head("Service areas", "Over 25 years of field experience, <em>across all three counties</em>", "We bring our excavation equipment, masonry tools, and hardscaping team straight to your site, whether you live in a historic neighborhood, a suburban subdivision, or near the southern beaches.")}<div class="counties">{cs}</div></div></section>
 <section class="section dark"><div class="wrap">{head("Recent projects", "A few photos from <em>recent builds</em> around the state")}{mini_gallery()}</div></section>
 {reviews_block()}{cta_band()}'''
     page("about.html", "about", "about-us_", body)
@@ -479,7 +457,7 @@ def build_gallery():
 <div class="filters rv" role="group" aria-label="Filter photos"><button data-f="all" aria-pressed="true">All</button><button data-f="patios" aria-pressed="false">Paver Patios</button><button data-f="hard" aria-pressed="false">Hardscaping</button><button data-f="fire" aria-pressed="false">Outdoor Fire Pits</button></div>
 <div class="masonry">{items}</div>
 <div style="margin-top:48px" class="rv"><div class="video"><video preload="none" playsinline poster="assets/img/video-poster.webp" aria-label="Delaware Creative Hardscaping project video"><source src="assets/video/our-work.mp4" type="video/mp4"></video><button class="play" aria-label="Play video"><span>{ICON["play"]}</span></button></div></div></div></section>
-{reviews_block(dark=True)}{cta_band()}'''
+{cta_band()}'''
     page("gallery.html", "gallery", "gallery_", body)
 
 # =====================================================================  CONTACT
@@ -493,12 +471,12 @@ def build_contact():
 <div class="cline">{ICON["tag"]}<span><small>Financing</small><b>We now offer financing</b></span></div></div></div>
 {form_box("Request a free estimate", "Fill out the form and one of our friendly experts will be in touch to kick off your project.")}</div></section>
 <section class="section alt" style="padding-top:0"><div class="wrap"><div class="map rv"><iframe title="Map to Delaware Creative Hardscaping" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
-<section class="section dark"><div class="wrap">{head("Take a look at some of our work in Newark, DE", "Each photo tells a story of <em>creativity, care and craftsmanship</em>", "From intricate paver designs and functional retaining walls to cozy fire pit setups and elegant outdoor kitchens.")}{mini_gallery()}</div></section>
-{reviews_block()}'''
+<section class="section alt"><div class="wrap">{head("Take a look at some of our work in Newark, DE", "Each photo tells a story of <em>creativity, care and craftsmanship</em>", "From intricate paver designs and functional retaining walls to cozy fire pit setups and elegant outdoor kitchens.")}{mini_gallery()}</div></section>
+'''
     page("contact.html", "contact", "contact-us_", body, extra_head=schema())
 
 if __name__ == "__main__":
     build_home(); build_services(); [build_service(s) for s in SERVICES]; [build_county(c) for c in COUNTIES]
-    build_areas(); build_about(); build_gallery(); build_contact()
+    build_about(); build_gallery(); build_contact()
     for f, h in PAGES.items(): (ROOT / f).write_text(h, encoding="utf-8")
     print(f"{len(PAGES)} páginas generadas:", ", ".join(sorted(PAGES)))
