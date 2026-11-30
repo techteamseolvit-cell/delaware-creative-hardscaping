@@ -478,3 +478,5 @@ a.cline:hover{border-color:var(--ember);transform:translateY(-2px)}
   .pair h3,.step h3,.wcard h3{font-size:1.15rem}
   .pair p,.step p,.wcard p,.bcard p{font-size:.9rem}
 }
+/* Móvil: sin franja blanca entre el footer y la barra fija (el espacio lo absorbe el footer) */
+@media(max-width:760px){body{padding-bottom:0}.ftr{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
