@@ -434,3 +434,8 @@ a.cline:hover{border-color:var(--ember);transform:translateY(-2px)}
 .proj4 a:hover img{transform:scale(1.05)}
 .proj-btn{margin-top:28px;text-align:center}
 @media(max-width:760px){.proj4{grid-template-columns:1fr 1fr}.proj-head{display:block}.proj-head .lead{margin-top:12px}}
+
+/* Sección con foto de fondo en About (3 tarjetas de vidrio) */
+.why-wide .head{max-width:760px}
+.wgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.wgrid3{grid-template-columns:1fr}}
