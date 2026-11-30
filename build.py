@@ -211,7 +211,7 @@ def footer_html():
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
     return f'''<footer class="ftr"><div class="wrap"><div class="ftr-grid">
 <div><img src="assets/img/logo.png" alt="Delaware Creative Hardscaping" width="161" height="55"><p>Premier hardscaping in Newark, Delaware. Patios, walkways, retaining walls, driveways, outdoor kitchens and fire features built to last.</p>
-<p style="margin-top:16px"><a href="{PHONE_HREF}" style="color:#f5f1ea;font-weight:700">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{ADDR1}, {ADDR2}</p></div>
+<p style="margin-top:16px"><a href="{PHONE_HREF}" style="color:#ffffff;font-weight:700">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{ADDR1}, {ADDR2}</p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
 <div><h4>Service Areas</h4><ul>{ar}</ul><h4 style="margin-top:28px">Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
 <div><h4>Follow</h4><ul>{soc}</ul></div></div>
@@ -235,7 +235,7 @@ def page(fname, cur, meta_key, body, extra_head="", title=None, desc=None):
     PAGES[fname] = f'''<!doctype html>
 <html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(t)}</title><meta name="description" content="{E(d)}">
-<meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f1214">
+<meta property="og:title" content="{E(t)}"><meta property="og:description" content="{E(d)}"><meta property="og:type" content="website"><meta name="theme-color" content="#131313">
 <link rel="icon" href="assets/img/favicon-src.png"><link rel="preload" href="assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">{extra_head}</head>
 <body><a class="skip" href="#main">Skip to content</a>
