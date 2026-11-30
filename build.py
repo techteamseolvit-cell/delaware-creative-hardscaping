@@ -233,6 +233,14 @@ def why_block(title, intro, items, img, eyebrow="Why choose us"):
             f'<div class="wrap why-in"><div class="why-head rv"><span class="eyebrow">{E(eyebrow)}</span><h2>{title}</h2>{"<p class=lead>" + E(intro) + "</p>" if intro else ""}</div>'
             f'<div class="wgrid">{cards}</div></div></section>')
 
+def projects_block(alt=False):
+    return f'''<section class="section proj{" alt" if alt else ""}"><div class="wrap">
+<div class="proj-head"><div class="rv"><span class="eyebrow">Our projects</span><h2>Recent work, <em>built to last</em></h2></div>
+<p class="lead rv d1">Recent patio, retaining wall, and fire feature projects completed for homeowners in our local community.</p></div>
+<div class="proj4 rv">{"".join(f'<a href="gallery.html"><picture><img src="assets/img/{n}-sm.webp" alt="{E(al)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, al in PROJ4)}</div>
+<div class="proj-btn rv">{btn("View more projects", "gallery.html", "btn-dark")}</div>
+</div></section>'''
+
 def related(exclude=None):
     chips = "".join(f'<a class="chip" href="{svc_href(s[0])}">{E(s[2])}</a>' for s in SERVICES if s[0] != exclude)
     return f'<section class="section alt"><div class="wrap">{head("More from us", "Explore our <em>other services</em>")}<div class="chips rv">{chips}</div></div></section>'
@@ -345,12 +353,7 @@ def build_home():
 
 {process_block(proc, dark=True)}
 
-<section class="section proj"><div class="wrap">
-<div class="proj-head"><div class="rv"><span class="eyebrow">Our projects</span><h2>Recent work, <em>built to last</em></h2></div>
-<p class="lead rv d1">Recent patio, retaining wall, and fire feature projects completed for homeowners in our local community.</p></div>
-<div class="proj4 rv">{"".join(f'<a href="gallery.html"><picture><img src="assets/img/{n}-sm.webp" alt="{E(al)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, al in PROJ4)}</div>
-<div class="proj-btn rv">{btn("View more projects", "gallery.html", "btn-dark")}</div>
-</div></section>
+{projects_block()}
 
 
 
@@ -387,7 +390,7 @@ def build_service(s):
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(nav)}</span><h2>{E(main_h)}</h2><div style="margin-top:20px">{paras(main_p)}</div>{lead_in}{ticks(bul, two=len(bul) > 3) if bul else ""}</div>{photo(simg, ctitle, "wide")}</div></section>
 <section class="section alt"><div class="wrap">{head("The benefits", ben["h"], ben["intro"])}{bcards(ben["items"], img=cardimg, minw=ben["minw"])}{close}</div></section>
 {why_block(E(w["h"]), " ".join(w["intro"]), w["items"], WHY_IMG[slug])}
-{process_block(d["process"], gold=True)}
+<section class="section alt"><div class="wrap">{head("How it works", E(d["process"]["h"]), " ".join(d["process"].get("intro", [])))}{steps(d["process"]["steps"])}</div></section>
 {cta_band()}'''
     page(svc_href(slug), "services", meta, body)
 
@@ -446,7 +449,7 @@ def build_about():
 <p>We plan to stay at the top of our trade across Delaware by holding fast to those principles, adopting better base prep methods while maintaining our focus on honest communication, fair dealing, and job sites left cleaner than we found them.</p></div></div></section>
 {process_block(proc, gold=True)}
 <section class="section" id="areas"><div class="wrap">{head("Service areas", "Over 25 years of field experience, <em>across all three counties</em>", "We bring our excavation equipment, masonry tools, and hardscaping team straight to your site, whether you live in a historic neighborhood, a suburban subdivision, or near the southern beaches.")}<div class="counties">{cs}</div></div></section>
-<section class="section dark"><div class="wrap">{head("Recent projects", "A few photos from <em>recent builds</em> around the state")}{mini_gallery()}</div></section>
+{projects_block(alt=True)}
 {reviews_block()}{cta_band()}'''
     page("about.html", "about", "about-us_", body)
 
