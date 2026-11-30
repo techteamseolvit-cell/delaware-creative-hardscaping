@@ -93,6 +93,7 @@ SVC_IMG = {  # slug: (hero, foto de la sección, fondo de tarjeta)
 }
 WHY_IMG = {"hardscaping": "pool-dusk", "driveways": "patio-wall-pillar", "patios-walkways": "pool-yard", "retaining-walls": "patio-seatwall-deck",
            "pool-decking": "patio-seatwall-deck", "concrete": "firepit-seatwall", "outdoor-kitchens": "pool-dusk", "outdoor-firepits": "patio-steps"}
+HERO_SLIDES = ["pool-dusk", "patio-steps", "kitchen-night", "pool-yard", "firepit-circle"]
 def svc_href(slug): return f"service-{slug}.html"
 
 COUNTIES = [
@@ -226,7 +227,7 @@ def nav_html(cur):
     ar = "".join(f'<li><a href="{county_href(c[0])}">{E(c[1])}</a></li>' for c in COUNTIES)
     return f'''<nav class="nav" id="nav" aria-label="Main"><ul>
 <li>{a("index.html", "Home", "home")}</li>
-<li class="has-sub">{a("services.html", "Services", "services")}<ul class="sub">{sv}</ul></li>
+<li class="has-sub">{a("#", "Services", "services")}<ul class="sub">{sv}</ul></li>
 <li>{a("about.html", "About Us", "about")}</li><li>{a("gallery.html", "Gallery", "gallery")}</li><li>{a("contact.html", "Contact Us", "contact")}</li></ul>
 <a class="phone" href="{PHONE_HREF}">{ICON["phone"]}{PHONE}</a><a class="btn btn-primary" href="contact.html">Free Estimate</a></nav>'''
 
@@ -293,7 +294,7 @@ def build_home():
      {"t": "Setting Stone & Final Cleanup", "d": "Stones are laid, screeded, cut along borders, locked with edge restraints, and swept with polymeric sand before we wash down the area."}]}
     counties = "".join(f'''<a class="county{rv(i+1)}" href="{county_href(c[0])}"><small>{c[2]}</small><h3>{E(c[1])}</h3><p>{E(c[4])}</p><span class="go">Explore {ICON["arrow"]}</span></a>''' for i, c in enumerate(COUNTIES))
     body = f'''
-<section class="hero">{pic("pool-dusk", "Backyard pool and paver patio at dusk built by Delaware Creative Hardscaping", "100vw", lazy=False, xl=True)}
+<section class="hero"><div class="hero-slides" aria-hidden="true">{"".join(pic(n, "", "100vw", lazy=(i > 0), xl=(n == "pool-dusk")) for i, n in enumerate(HERO_SLIDES))}</div>
 <div class="wrap hero-in"><span class="eyebrow">Delaware Creative Hardscaping · Newark, DE</span>
 <h1>Premier hardscaping in <em>Newark, Delaware</em></h1>
 <p class="lead">A backyard is only as good as the ground underneath it. We build outdoor spaces meant to handle heavy foot traffic, backyard cooking, and decades of Mid-Atlantic weather.</p>
@@ -339,40 +340,6 @@ def build_home():
     page("index.html", "home", "home", body, extra_head=schema())
 
 # =====================================================================  SERVICES OVERVIEW
-def build_services():
-    rows = ""
-    full = {  # texto completo de cada tarjeta en la página Services original
-     "hardscaping": "Every solid project starts with dirt work. If your yard holds water or slopes toward your foundation, laying stone on top won't fix the problem. We handle full site grading, clearing, and base compaction before setting a single stone. We build garden perimeters, terraced steps, and custom masonry features that work with the natural shape of your land rather than fighting it.",
-     "driveways": "Standard asphalt cracks, oil-stains, and eventually crumbles along the edges. Swapping it for high-density interlocking pavers or reinforced concrete gives your driveway the strength to handle heavy trucks without sagging. We tear out your old surface, dig down to stable ground, and pack in a thick stone sub-base. The result is a clean entrance that handles frost heave and sheds rainwater properly.",
-     "patios-walkways": "Your back patio should feel like a natural extension of your home, not just a slab of concrete sitting in the grass. We work with natural bluestone, granite, and wet-cast pavers to lay out dining spaces, walkway connections, and grill pads. We pay close attention to drainage pitch so rainwater runs off into your garden beds instead of pooling near your back door.",
-     "retaining-walls": "Soil exerts tremendous force, especially when soaked by heavy rain. A weak retaining wall will bow outward in a few years. We build engineered block walls and natural stacked stone barriers designed to hold back heavy slopes. We install proper gravel backfill and drainage pipes behind every wall so hydrostatic pressure doesn't build up and push the structure over.",
-     "pool-decking": "Bare feet and summer heat don't mix with cheap decking. We install light-colored, slip-resistant paver and natural stone pool decks that stay cooler under the summer sun. We install stone coping around pool edges, match existing patio transitions, and use materials that won't pit or discolor when exposed to pool chlorine or saltwater systems.",
-     "concrete": "For projects requiring poured concrete, execution matters. Weak mixes or missed control joints guarantee random cracking. We pour structural footings, concrete aprons, and decorative stamped surfaces using proper rebar reinforcement and correct mix formulas. We cut expansion joints at precise intervals so when the concrete naturally expands and contracts, it does so invisibly along designed lines.",
-     "outdoor-kitchens": "Cooking outside gets a lot better when you aren't running back and forth to your indoor kitchen for tools and space. We construct masonry islands housing built-in stainless steel grills, granite counters, small refrigerators, and dry storage drawers. We coordinate space for utility lines so your setup has reliable power and fuel from day one.",
-     "outdoor-firepits": "A wood-burning or gas fire feature keeps your patio useful long after summer ends. We construct custom hearths and fire rings using high-heat firebrick wrapped in natural stone veneer or decorative block. Every fireplace is built to proper safety heights and angled to draft smoke up and away from your seating area."}
-    for i, s in enumerate(SERVICES):
-        rows += f'''<article class="split{" flip" if i % 2 else ""}" style="margin-bottom:clamp(56px,8vw,100px)">{photo(s[5], s[3], "wide")}
-<div class="prose{rv()}"><span class="eyebrow">0{i+1} · {E(s[2])}</span><h2 style="font-size:clamp(1.9rem,3.2vw,2.8rem)">{E(s[3])}</h2><p style="margin-top:18px">{E(full[s[0]])}</p>{btn("Learn more", svc_href(s[0]), "btn-line")}</div></article>'''
-    why = [
-     {"t": "25 Years of Local Experience", "d": "We know the regional soil conditions—from New Castle clay to Sussex sand—and build foundations to match."},
-     {"t": "Honest Site Assessments", "d": "If your project idea needs extra drainage work to survive the winter, we tell you up front before pitching a price."},
-     {"t": "Heavy Prep Work", "d": "We spend more time digging and compacting bases than most contractors because that is what makes stonework last."},
-     {"t": "Owner Oversight", "d": "We treat your yard with respect, keep the job site tidy, and walk the finished space with you to make sure every detail is right."}]
-    proc = {"h": "How We Handle Your Project From Start to Finish", "intro": ["We keep our process straightforward so you don't have to guess what happens next."], "steps": [
-     {"t": "First Meeting & Yard Walk", "d": "We come out to look at your property, check slopes and drainage, take measurements, and listen to what you want to build."},
-     {"t": "Layout & Stone Selection", "d": "We talk through design ideas, pull material samples, and choose stone colors and textures that complement your siding and trim."},
-     {"t": "Excavation & Base Installation", "d": "Our crew digs out the area, installs thick aggregate gravel, and packs it down with commercial compactors to form an unyielding sub-base."},
-     {"t": "Stonework & Final Details", "d": "We lay the stone, cut tight edges, sweep joint sand into place to lock everything together, clean up the yard, and review the finished project with you."}]}
-    body = f'''{phero("Premier hardscaping services in <em>Delaware</em>", "Delaware Creative Hardscaping brings over 25 years of hands-on stonework experience to yards across the First State. From simple paver patio repairs to complete backyard overhauls, we build outdoor spaces that hold up to heavy use and local weather.", "pool-yard", [("Home", "index.html"), ("Services", "")])}
-<section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">What we build</span><h2>Built to handle Mid-Atlantic <em>winters and summers</em></h2></div>
-<div class="prose{rv(1)}"><p>A good patio or stone wall shouldn't look worn out after three seasons. Around here, freeze-thaw cycles in January will quickly expose cheap prep work. Water gets trapped under pavers, freezes, expands, and by spring, your walkway is uneven and tripping your guests.</p><p>We build everything from the ground up with that local weather in mind. That means excavating deep enough to remove soft topsoil, laying compacted aggregate bases that let water drain away, and using stone rated for freeze resistance. Whether you want a simple spot for a fire pit or a multi-level outdoor kitchen, we focus on the foundation first so the finished work stays level for decades.</p></div></div></section>
-<section class="section alt"><div class="wrap">{rows}</div></section>
-{why_block("Skill matters in stonework. <em>So does showing up.</em>", "Over the past 25 years, we've earned a reputation for straight talk and solid craftsmanship across the state.", why, "pool-dusk", "Why Delaware homeowners call us back")}
-{process_block(proc)}
-<section class="section alt"><div class="wrap">{head("A few recent projects", "Patios, driveways, retaining walls and <em>outdoor cooking spaces</em>", "Recent builds for homeowners throughout Delaware.")}{mini_gallery()}</div></section>
-{cta_band()}'''
-    page("services.html", "services", "services_", body)
-
 # =====================================================================  SERVICE DETAIL
 def build_service(s):
     slug, key, nav, ctitle = s[0], s[1], s[2], s[3]
@@ -397,7 +364,7 @@ def build_service(s):
     lead_in = f'<p style="margin-top:22px;font-weight:700;color:var(--txt)">{E(mp[-1])}</p>' if key != "hardscaping" and bul and mp[-1].endswith(":") else ""
     w = d["why"]; g = d.get("gallery") or {"h": "Our work", "p": "Recent builds for homeowners across Delaware."}
     close = f'<p class="lead rv" style="margin-top:36px">{E(ben["close"])}</p>' if ben["close"] else ""
-    body = f'''{phero(E(d["h1"]), d["intro"], himg, [("Home", "index.html"), ("Services", "services.html"), (nav, "")], alt=ctitle)}
+    body = f'''{phero(E(d["h1"]), d["intro"], himg, [("Home", "index.html"), ("Services", ""), (nav, "")], alt=ctitle)}
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">{E(nav)}</span><h2>{E(main_h)}</h2><div style="margin-top:20px">{paras(main_p)}</div>{lead_in}{ticks(bul, two=len(bul) > 3) if bul else ""}</div>{photo(simg, ctitle, "wide")}</div></section>
 <section class="section alt"><div class="wrap">{head("The benefits", ben["h"], ben["intro"])}{bcards(ben["items"], img=cardimg, minw=ben["minw"])}{close}</div></section>
 {why_block(E(w["h"]), " ".join(w["intro"]), w["items"], WHY_IMG[slug])}
@@ -417,7 +384,7 @@ def build_county(c):
         for k, v in (("kitchen", "outdoor-kitchens"), ("fire", "outdoor-firepits"), ("driveway", "driveways"), ("patio", "patios-walkways"), ("retaining", "retaining-walls"),
                      ("pool", "pool-decking"), ("concrete", "concrete"), ("hardscaping", "hardscaping"), ("landscape", "hardscaping")):
             if k in t: return svc_href(v)
-        return "services.html"
+        return svc_href("hardscaping")
     cards = "".join(f'<a class="bcard{rv(i % 3 + 1)}" href="{link_for(x["t"])}" style="text-decoration:none;display:block;transition:border-color .25s,transform .25s"><b>{E(x["t"])}</b><p>{E(x["d"])}</p><span class="go" style="color:var(--ember-ink);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-top:14px">Learn more →</span></a>' for i, x in enumerate(d["services"]["items"]))
     chips = "".join(f'<span class="chip" style="pointer-events:none">{E(t)}</span>' for t in towns)
     w = d["why"]
@@ -493,7 +460,7 @@ def build_contact():
     page("contact.html", "contact", "contact-us_", body, extra_head=schema())
 
 if __name__ == "__main__":
-    build_home(); build_services(); [build_service(s) for s in SERVICES]; [build_county(c) for c in COUNTIES]
+    build_home(); [build_service(s) for s in SERVICES]; [build_county(c) for c in COUNTIES]
     build_about(); build_gallery(); build_contact()
     for f, h in PAGES.items(): (ROOT / f).write_text(h, encoding="utf-8")
     print(f"{len(PAGES)} páginas generadas:", ", ".join(sorted(PAGES)))
