@@ -472,8 +472,7 @@ def build_contact():
 <div class="cline">{ICON["pin"]}<span><small>Location</small><b>{ADDR1}, {ADDR2}</b></span></div>
 <div class="cline">{ICON["tag"]}<span><small>Financing</small><b>We now offer financing</b></span></div></div></div>
 {form_box("Request a free estimate", "Fill out the form and one of our friendly experts will be in touch to kick off your project.")}</div></section>
-<section class="section alt" style="padding-top:0"><div class="wrap"><div class="map rv"><iframe title="Map to Delaware Creative Hardscaping" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
-{projects_block(imgs=["pool-dusk", "firepit-seatwall", "patio-medallion", "kitchen-night"])}
+<section class="map-full"><iframe title="Map to Delaware Creative Hardscaping" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
 '''
     page("contact.html", "contact", "contact-us_", body, extra_head=schema())
 

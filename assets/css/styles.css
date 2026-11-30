@@ -439,3 +439,8 @@ a.cline:hover{border-color:var(--ember);transform:translateY(-2px)}
 .why-wide .head{max-width:760px}
 .wgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:900px){.wgrid3{grid-template-columns:1fr}}
+
+/* Mapa a ancho completo, mitad de alto, pegado al footer */
+.map-full{display:block;height:300px;line-height:0;background:var(--stone-2)}
+.map-full iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+@media(max-width:700px){.map-full{height:260px}}

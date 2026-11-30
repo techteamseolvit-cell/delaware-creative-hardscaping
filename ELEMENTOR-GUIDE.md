@@ -39,7 +39,7 @@ Servicios = **solo el desplegable** del menú (enlace `#`); no hay página "Serv
 | **Áreas de servicio** (solo About) | 3 **Cuadro de imagen** / Cuadro de icono con enlace a cada condado | No van en el menú |
 | **CTA final** | Contenedor con fondo imagen + superposición 88 %→80 %: Encabezado, Editor de texto, 2 Botones (negro + contorno negro) | Franja compacta dorada `#D8A60F`, **sin formulario**: el botón lleva a Contact |
 | **Formulario** (solo Contact) | Widget **Formulario** (Pro): Name, Phone, Email, Service (select), Message · acción *Email* | Botón dorado |
-| **Contacto** | 4 **Cuadros de icono** (teléfono, correo, dirección, financiamiento) + widget **Google Maps** | Dirección: 2201 Ogletown Road, Newark, DE 19711 |
+| **Contacto** | 4 **Cuadros de icono** (teléfono, correo, dirección, financiamiento) + widget **Google Maps** a ancho completo (contenedor *Full width*, alto 300 px), último elemento antes del footer | Dirección: 2201 Ogletown Road, Newark, DE 19711 |
 | **Footer** (Theme Builder) | Contenedor con fondo imagen (pool-dusk) + superposición `#131313` 93 %→86 %: Imagen logo, Texto, 2 Menús de navegación, **Iconos sociales** | |
 | **Barra móvil Llamar / Estimado** | Contenedor con 2 Botones, posición *fija* abajo, visible solo en móvil | `selector{position:fixed;bottom:0;left:0;right:0;z-index:90}` |
 | **Migas de pan** | Widget **Migas de pan** (Rank Math / Yoast) | |
