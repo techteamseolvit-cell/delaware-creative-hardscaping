@@ -22,7 +22,7 @@ Servicios = **solo el desplegable** del menú (enlace `#`); no hay página "Serv
 | Componente | Widgets de Elementor | Notas / CSS |
 |---|---|---|
 | **Header** (Theme Builder) | Contenedor sticky + Imagen (logo) + **Menú de navegación** + Botón | Sticky con efecto: transparente → `#131313` al 94 % al bajar. En el menú, "Services" es *Enlace personalizado* `#` con submenú de los 8 servicios. Teléfono: Lista de iconos |
-| **Hero Home** | Contenedor (100vh) → fondo **Slideshow + Ken Burns** (Pro) | 5 imágenes: pool-dusk, patio-steps, kitchen-night, pool-yard, firepit-circle · Ken Burns *Zoom in* · 6 s por imagen · transición *Fade* 1200 ms · superposición degradado `#131313` 62 %→25 %→96 %. Dentro: Encabezado (eyebrow), Encabezado H1, Editor de texto, 2 Botones |
+| **Hero Home** | Contenedor (100vh) → fondo **Slideshow + Ken Burns** (Pro) | 5 imágenes (patio con muro y pilares, fogata circular, fogata con muro de asiento, patio con medallón, camino con muro) · Ken Burns *Zoom in* · 4 s por imagen · transición *Fade* 1200 ms · superposición degradado `#131313` 62 %→25 %→96 %. Dentro: Encabezado (eyebrow), Encabezado H1, Editor de texto, 2 Botones |
 | **Barra de cifras** (oro) | Contenedor `#D8A60F`, 4 columnas, cada una: **Contador** o Encabezado + Texto | "25 years · 114 Google reviews · 3 counties · Financing" |
 | **Eyebrow** (texto pequeño con línea) | Encabezado | Clase `eyebrow`: `selector{font:700 .78rem Manrope;letter-spacing:.2em;text-transform:uppercase;color:#7A5A00;display:inline-flex;gap:12px;align-items:center}` `selector::before{content:"";width:34px;height:1px;background:currentColor}` (en fondos oscuros: color `#ECC04A`) |
 | **Palabras en dorado cursiva** | Dentro del título del Encabezado, envolver la frase en cursiva (`<em>`) | `selector em{font-style:italic;color:#7A5A00}` (sobre oscuro `#ECC04A`) |
@@ -36,7 +36,7 @@ Servicios = **solo el desplegable** del menú (enlace `#`); no hay página "Serv
 | **Video** | **Vídeo** (alojado, `assets/video/our-work.mp4`) con *Image overlay* (póster) + icono de play | Lightbox activado |
 | **Reseñas** (solo Home y About) | **Trustindex** (ya lo usan en el sitio actual) o widget **Reseñas / Carrusel de testimonios** | Mostrar "Excellent · 114 reviews". Cita destacada: widget Testimonio en contenedor `#131313` |
 | **Áreas de servicio** (solo About) | 3 **Cuadro de imagen** / Cuadro de icono con enlace a cada condado | No van en el menú |
-| **CTA final** | Contenedor con fondo imagen + superposición 88 %→80 %: Encabezado, Editor de texto, 2 Botones (dorado + contorno blanco), Lista de iconos ("We now offer financing") | **Sin formulario**: el botón lleva a Contact |
+| **CTA final** | Contenedor con fondo imagen + superposición 88 %→80 %: Encabezado, Editor de texto, 2 Botones (negro + contorno negro) | Franja compacta dorada `#D8A60F`, **sin formulario**: el botón lleva a Contact |
 | **Formulario** (solo Contact) | Widget **Formulario** (Pro): Name, Phone, Email, Service (select), Message · acción *Email* | Botón dorado |
 | **Contacto** | 4 **Cuadros de icono** (teléfono, correo, dirección, financiamiento) + widget **Google Maps** | Dirección: 2201 Ogletown Road, Newark, DE 19711 |
 | **Footer** (Theme Builder) | Contenedor con fondo imagen (pool-dusk) + superposición `#131313` 93 %→86 %: Imagen logo, Texto, 2 Menús de navegación, **Iconos sociales** | |

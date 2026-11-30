@@ -93,7 +93,7 @@ SVC_IMG = {  # slug: (hero, foto de la sección, fondo de tarjeta)
 }
 WHY_IMG = {"hardscaping": "pool-dusk", "driveways": "patio-wall-pillar", "patios-walkways": "pool-yard", "retaining-walls": "patio-seatwall-deck",
            "pool-decking": "patio-seatwall-deck", "concrete": "firepit-seatwall", "outdoor-kitchens": "pool-dusk", "outdoor-firepits": "patio-steps"}
-HERO_SLIDES = ["pool-dusk", "patio-steps", "kitchen-night", "pool-yard", "firepit-circle"]
+HERO_SLIDES = ["patio-seatwall-deck", "firepit-circle", "firepit-seatwall", "patio-medallion", "walkway-wall"]
 def short_lead(text, limit=200):
     sents = re.split(r'(?<=[.!?])\s+', text.strip()); out = ""
     for x in sents:
@@ -222,8 +222,7 @@ def form_box(title="Request a free estimate", sub="Tell us about your yard. We'l
 
 def cta_band(title="Ready to reimagine your <em>outdoor space</em>?", lead="Whether you're dreaming of a new patio or a full backyard transformation, one of our friendly experts will be in touch to kick off your project.", img=None):
     return f'''<section class="cband" id="estimate"><div class="wrap cband-in"><div class="rv"><span class="eyebrow">Let's Get Started</span><h2>{title}</h2><p>{E(lead)}</p></div>
-<div class="cband-act rv d1"><div class="btns">{btn("Request a Free Estimate", "contact.html")}<a class="btn btn-line" href="{PHONE_HREF}">{ICON["phone"]}Call {PHONE}</a></div>
-<span class="fin">{ICON["tag"]} We now offer financing</span></div></div></section>'''
+<div class="cband-act rv d1"><div class="btns">{btn("Request a Free Estimate", "contact.html")}<a class="btn btn-line" href="{PHONE_HREF}">{ICON["phone"]}Call {PHONE}</a></div></div></div></section>'''
 
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 def why_block(title, intro, items, img, eyebrow="Why choose us"):
