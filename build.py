@@ -202,11 +202,10 @@ def form_box(title="Request a free estimate", sub="Tell us about your yard. We'l
 <p class="note">We now offer financing. Prefer to talk? Call <a href="{PHONE_HREF}"><b>{PHONE}</b></a></p>
 </form></div>'''
 
-def cta_band(title="Ready to reimagine your <em>outdoor space</em>?", lead="Whether you're dreaming of a new patio or a full backyard transformation, one of our friendly experts will be in touch to kick off your project.", img="firepit-circle"):
-    return f'''<section class="cta" id="estimate"><picture><img src="assets/img/{img}-lg.webp" alt="" loading="lazy" decoding="async"></picture>
-<div class="wrap cta-c"><span class="eyebrow">Let's Get Started</span><h2 class="rv">{title}</h2><p class="lead rv d1">{E(lead)}</p>
-<div class="btns rv d2">{btn("Request a Free Estimate", "contact.html")}<a class="btn btn-ghost" href="{PHONE_HREF}">{ICON["phone"]}Call {PHONE}</a></div>
-<span class="fin rv d2">{ICON["tag"]} We now offer financing</span></div></section>'''
+def cta_band(title="Ready to reimagine your <em>outdoor space</em>?", lead="Whether you're dreaming of a new patio or a full backyard transformation, one of our friendly experts will be in touch to kick off your project.", img=None):
+    return f'''<section class="cband" id="estimate"><div class="wrap cband-in"><div class="rv"><span class="eyebrow">Let's Get Started</span><h2>{title}</h2><p>{E(lead)}</p></div>
+<div class="cband-act rv d1"><div class="btns">{btn("Request a Free Estimate", "contact.html")}<a class="btn btn-line" href="{PHONE_HREF}">{ICON["phone"]}Call {PHONE}</a></div>
+<span class="fin">{ICON["tag"]} We now offer financing</span></div></div></section>'''
 
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
 def why_block(title, intro, items, img, eyebrow="Why choose us"):
