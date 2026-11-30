@@ -104,7 +104,7 @@ p+p{margin-top:1em}
 .hstat span{font-size:.82rem;color:var(--on-dark-2);letter-spacing:.02em}
 @media(max-width:760px){.hero-stats .wrap{grid-template-columns:1fr 1fr}.hstat{padding:16px 10px 16px 0}.hstat+.hstat{padding-left:16px}.hstat:nth-child(3){border-left:0;padding-left:0}.hstat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.hero-in{padding-top:120px}}
 .phero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;color:var(--on-dark);background:var(--ink);isolation:isolate}
-.phero::before{background:linear-gradient(180deg,rgba(19,19,19,.7),rgba(19,19,19,.35) 40%,rgba(19,19,19,.92)),linear-gradient(90deg,rgba(19,19,19,.55),transparent 70%)}
+.phero::before{background:linear-gradient(180deg,rgba(19,19,19,.5),rgba(19,19,19,.15) 40%,rgba(19,19,19,.82)),linear-gradient(90deg,rgba(19,19,19,.62),transparent 72%)}
 .phero .wrap{padding:150px 0 56px}
 .phero h1{font-size:clamp(2.4rem,5vw,4.3rem);max-width:20ch;text-wrap:balance}
 .phero .lead{color:rgba(255,255,255,.85);margin-top:22px;max-width:64ch;font-size:clamp(1.02rem,1.3vw,1.18rem)}

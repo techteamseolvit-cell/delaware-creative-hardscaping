@@ -415,7 +415,7 @@ def build_about():
      {"t": "Digging and Base Prep (The Heavy Part)", "d": "We excavate down to solid subsoil, lay heavy woven geotextile fabric, and compact crushed stone base aggregate in controlled lifts into a rock-solid foundation."},
      {"t": "Setting Stone and Poly Sand", "d": "Every block and paver is set with care, edge pieces cut with diamond-blade saws, then locked with polymeric sand. We finish by washing down the surface and cleaning up completely."}]}
     cs = "".join(f'''<a class="county{rv(i+1)}" href="{county_href(c[0])}"><small>{c[2]}</small><h3>{E(c[1])}</h3><p>{E(c[4])}</p><span class="go">Learn more {ICON["arrow"]}</span></a>''' for i, c in enumerate(COUNTIES))
-    body = f'''{phero("Learn about the best in <em>Delaware</em>", "Good hardscaping turns a plain backyard into space you actually use every day. We build patios, retaining walls, and outdoor kitchens that hold up over decades of foot traffic and freezing winters.", "patio-steps", [("Home", "index.html"), ("About Us", "")])}
+    body = f'''{phero("Learn about the best in <em>Delaware</em>", "Good hardscaping turns a plain backyard into space you actually use every day. We build patios, retaining walls, and outdoor kitchens that hold up over decades of foot traffic and freezing winters.", "hero-about", [("Home", "index.html"), ("About Us", "")])}
 <section class="section"><div class="wrap split"><div class="prose{rv()}"><span class="eyebrow">25 years in the dirt</span><h2>We handle <em>the whole job</em></h2>
 <p style="margin-top:22px">We focus heavily on site prep, proper ground drainage, and clean masonry so your stonework looks right on day one and stays level ten years down the road. Finding a local builder who understands both heavy structural excavation and finished architectural stonework isn't always easy.</p>
 <p>We handle the whole job, from grading and aggregate base compaction to custom border cuts and polymeric sand finishing. Whether you live in a quiet Wilmington subdivision or down near the beaches in coastal Sussex County, we shape custom outdoor spaces around your specific lot and how your family spends time outside.</p>{cta_buttons().replace("btn-ghost", "btn-line")}</div>
@@ -436,7 +436,7 @@ def build_about():
 # =====================================================================  GALLERY
 def build_gallery():
     items = "".join(f'<a href="assets/img/{n}-lg.webp" data-cat="{c}" data-cap="{E(cap)}"><picture><img src="assets/img/{n}-{"sm" if dims(n)[0] < 1100 else "sm"}.webp" alt="{E(cap)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, c, cap in GALLERY)
-    body = f'''{phero("Our hardscaping <em>gallery</em>", "Explore how Delaware Creative Hardscaping transforms outdoor spaces across Newark and surrounding areas. From custom patios and walkways to retaining walls and outdoor kitchens, our work showcases expert craftsmanship and durable materials.", "gazebo-night", [("Home", "index.html"), ("Gallery", "")])}
+    body = f'''{phero("Our hardscaping <em>gallery</em>", "Explore how Delaware Creative Hardscaping transforms outdoor spaces across Newark and surrounding areas. From custom patios and walkways to retaining walls and outdoor kitchens, our work showcases expert craftsmanship and durable materials.", "hero-gallery", [("Home", "index.html"), ("Gallery", "")])}
 <section class="section"><div class="wrap">{head("Explore our hardscaping portfolio in Newark, DE", "Where craftsmanship <em>meets creativity</em>", "Browse the images to find inspiration for your own backyard transformation.")}
 <div class="filters rv" role="group" aria-label="Filter photos"><button data-f="all" aria-pressed="true">All</button><button data-f="patios" aria-pressed="false">Paver Patios</button><button data-f="hard" aria-pressed="false">Hardscaping</button><button data-f="fire" aria-pressed="false">Outdoor Fire Pits</button></div>
 <div class="masonry">{items}</div>
@@ -446,7 +446,7 @@ def build_gallery():
 
 # =====================================================================  CONTACT
 def build_contact():
-    body = f'''{phero("Let's build your <em>dream outdoor space</em>", "Want to upgrade your yard with something built to last? We help homeowners turn outdoor spaces into something special, from strong, stylish patios to driveways and custom outdoor living areas, on time and with care.", "kitchen-night", [("Home", "index.html"), ("Contact Us", "")], ctas=False)}
+    body = f'''{phero("Let's build your <em>dream outdoor space</em>", "Want to upgrade your yard with something built to last? We help homeowners turn outdoor spaces into something special, from strong, stylish patios to driveways and custom outdoor living areas, on time and with care.", "hero-contact", [("Home", "index.html"), ("Contact Us", "")], ctas=False)}
 <section class="section"><div class="wrap split" style="align-items:start">
 <div><div class="head rv"><span class="eyebrow">Get in touch</span><h2>Ready to build your <em>dream outdoor space?</em></h2><p class="lead">With over 24 years of experience in Newark and nearby areas, we know what works and what lasts.</p></div>
 <div class="cinfo rv d1"><a class="cline" href="{PHONE_HREF}">{ICON["phone"]}<span><small>Call us</small><b>{PHONE}</b></span></a>
