@@ -33,7 +33,7 @@ Servicios = **solo el desplegable** del menú (enlace `#`); no hay página "Serv
 | **Proceso** (dorado solo en About; en servicios fondo gris `#F3F3F1`) | Contenedor fondo `#D8A60F` / `#F3F3F1` + 4 columnas: Encabezado "01…04" + Encabezado + Texto | En servicios el único dorado es el CTA final. Texto en `#131313` |
 | **Galería** (página Gallery) | **Galería** (Pro) — *Masonry*, lightbox activado, filtros por etiqueta: All / Paver Patios / Hardscaping / Outdoor Fire Pits | Reemplaza mi JS de filtros y visor |
 | **Galería mini** | Galería (Grid, 5 imágenes) | Primera imagen grande: `selector .e-gallery-item:first-child{grid-column:span 2;grid-row:span 2}` |
-| **Proyectos (Home)** | Encabezado + Editor de texto, **Galería** o 4 widgets **Imagen** en 4 columnas (**2 columnas en móvil**), Botón "View more projects" → Gallery | Sin video: el video solo está en la página Gallery |
+| **Proyectos (Home, About, Contact y condados)** — misma estructura en todo el sitio, solo cambia el color de fondo (blanco / gris `#F3F3F1`) | Encabezado + Editor de texto, **Galería** o 4 widgets **Imagen** en 4 columnas (**2 columnas en móvil**), Botón "View more projects" → Gallery | Sin video: el video solo está en la página Gallery |
 | **Video** | **Vídeo** (alojado, `assets/video/our-work.mp4`) con *Image overlay* (póster) + icono de play | Lightbox activado |
 | **Reseñas** (solo Home y About) | **Trustindex** (ya lo usan en el sitio actual) o widget **Reseñas / Carrusel de testimonios** | Mostrar "Excellent · 114 reviews". Cita destacada: widget Testimonio en contenedor `#131313` |
 | **Áreas de servicio** (solo About) | 3 **Cuadro de imagen** / Cuadro de icono con enlace a cada condado | No van en el menú |

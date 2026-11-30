@@ -102,6 +102,9 @@ def short_lead(text, limit=200):
     return out
 PROJ4 = [("pool-dusk", "Pool and outdoor living space at dusk"), ("patio-wall-pillar", "Paver patio with retaining wall and lit pillar"),
          ("kitchen-night", "Outdoor kitchen island lit at night"), ("patio-steps", "Paver patio with granite-faced steps")]
+COUNTY_PROJ = {"new-castle": ["patio-wall-pillar", "patio-medallion", "firepit-circle", "gazebo-night"],
+               "kent": ["firepit-seatwall", "patio-fresh", "patio-steps", "pool-yard"],
+               "sussex": ["pool-dusk", "pool-yard", "kitchen-night", "firepit-circle"]}
 def svc_href(slug): return f"service-{slug}.html"
 
 COUNTIES = [
@@ -197,13 +200,6 @@ def reviews_block(dark=False, n_grid=3):
   <div class="ti-slider"><button class="ti-prev" type="button" aria-label="Previous review">‹</button><div class="ti-track">{cards}</div><button class="ti-next" type="button" aria-label="Next review">›</button></div></div>
 </div></section>'''
 
-def mini_gallery(names=None):
-    names = names or ["pool-dusk", "firepit-circle", "patio-medallion", "kitchen-night", "patio-steps"]
-    cap = {g[0]: g[2] for g in GALLERY}
-    return '<div class="mini rv">' + "".join(
-        f'<a href="assets/img/{n}-lg.webp" data-cap="{E(cap.get(n, ""))}"><picture><img src="assets/img/{n}-{"lg" if i == 0 else "sm"}.webp" alt="{E(cap.get(n, ""))}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>'
-        for i, n in enumerate(names)) + "</div>"
-
 def process_block(p, dark=False, eyebrow="How it works", gold=False):
     intro = " ".join(p.get("intro", []))
     return f'<section class="section{" dark" if dark else ""}{" gold" if gold else ""}"><div class="wrap">{head(eyebrow, E(p["h"]), intro)}{steps(p["steps"])}</div></section>'
@@ -233,11 +229,13 @@ def why_block(title, intro, items, img, eyebrow="Why choose us"):
             f'<div class="wrap why-in"><div class="why-head rv"><span class="eyebrow">{E(eyebrow)}</span><h2>{title}</h2>{"<p class=lead>" + E(intro) + "</p>" if intro else ""}</div>'
             f'<div class="wgrid">{cards}</div></div></section>')
 
-def projects_block(alt=False):
+def projects_block(alt=False, imgs=None):
+    cap = {g[0]: g[2] for g in GALLERY}
+    items = [(n, cap.get(n, "")) for n in imgs] if imgs else PROJ4
     return f'''<section class="section proj{" alt" if alt else ""}"><div class="wrap">
 <div class="proj-head"><div class="rv"><span class="eyebrow">Our projects</span><h2>Recent work, <em>built to last</em></h2></div>
 <p class="lead rv d1">Recent patio, retaining wall, and fire feature projects completed for homeowners in our local community.</p></div>
-<div class="proj4 rv">{"".join(f'<a href="gallery.html"><picture><img src="assets/img/{n}-sm.webp" alt="{E(al)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, al in PROJ4)}</div>
+<div class="proj4 rv">{"".join(f'<a href="gallery.html"><picture><img src="assets/img/{n}-sm.webp" alt="{E(al)}" loading="lazy" decoding="async" width="{dims(n)[0]}" height="{dims(n)[1]}"></picture></a>' for n, al in items)}</div>
 <div class="proj-btn rv">{btn("View more projects", "gallery.html", "btn-dark")}</div>
 </div></section>'''
 
@@ -414,7 +412,7 @@ def build_county(c):
 <section class="section alt"><div class="wrap">{head("What we offer", E(d["services"]["h"]), d["services"]["intro"])}<div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{cards}</div></div></section>
 {why_block(E(w["h"]), " ".join(w["intro"]) + (" " + w["tag"] if w.get("tag") else ""), w["items"], "patio-wall-pillar" if key != "new-castle" else "pool-dusk")}
 {process_block(d["process"])}
-<section class="section"><div class="wrap">{head("Our work", "A few recent <em>projects</em>")}{mini_gallery()}</div></section>
+{projects_block(alt=True, imgs=COUNTY_PROJ[key])}
 {cta_band()}'''
     page(county_href(key), "areas", meta, body)
 
@@ -475,7 +473,7 @@ def build_contact():
 <div class="cline">{ICON["tag"]}<span><small>Financing</small><b>We now offer financing</b></span></div></div></div>
 {form_box("Request a free estimate", "Fill out the form and one of our friendly experts will be in touch to kick off your project.")}</div></section>
 <section class="section alt" style="padding-top:0"><div class="wrap"><div class="map rv"><iframe title="Map to Delaware Creative Hardscaping" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
-<section class="section alt"><div class="wrap">{head("Take a look at some of our work in Newark, DE", "Each photo tells a story of <em>creativity, care and craftsmanship</em>", "From intricate paver designs and functional retaining walls to cozy fire pit setups and elegant outdoor kitchens.")}{mini_gallery()}</div></section>
+{projects_block(imgs=["pool-dusk", "firepit-seatwall", "patio-medallion", "kitchen-night"])}
 '''
     page("contact.html", "contact", "contact-us_", body, extra_head=schema())
 
